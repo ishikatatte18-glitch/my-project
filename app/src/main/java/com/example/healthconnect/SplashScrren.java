@@ -13,6 +13,9 @@ import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.content.Intent;
+import android.os.Handler;
+import android.os.Looper;
 
 public class SplashScrren extends AppCompatActivity {
 
@@ -39,5 +42,12 @@ public class SplashScrren extends AppCompatActivity {
         tvAppCategory.startAnimation(textAnim);
         tvTagline.startAnimation(textAnim);
         loadingDots.startAnimation(textAnim);
+
+        // Transition to LoginActivity after delay
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            Intent intent = new Intent(SplashScrren.this, LoginActivity.class);
+            startActivity(intent);
+            finish();
+        }, 3000); // 3 seconds delay
     }
 }
